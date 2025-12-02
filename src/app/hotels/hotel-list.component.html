@@ -1,0 +1,107 @@
+<mat-card class="page-card">
+  <div class="page-header">
+    <div class="titles">
+      <h2 class="title">Hotels</h2>
+      <p class="subtitle">Manage all hotels in the system</p>
+    </div>
+
+    <button mat-raised-button color="primary" class="add-button" (click)="addHotel()">
+      <mat-icon>add</mat-icon>
+      <span>Add Hotel</span>
+    </button>
+  </div>
+
+  <div class="table-wrapper" *ngIf="hotels.length; else noData">
+    <table mat-table [dataSource]="hotels" class="data-table">
+
+      <!-- Image -->
+      <ng-container matColumnDef="image">
+        <th mat-header-cell *matHeaderCellDef>Image</th>
+        <td mat-cell *matCellDef="let hotel">
+          <div class="avatar-wrapper">
+            <img
+              *ngIf="hotel.image"
+              [src]="hotel.image"
+              alt="Hotel image"
+              class="avatar"
+            />
+            <div *ngIf="!hotel.image" class="avatar placeholder">
+              <mat-icon>hotel</mat-icon>
+            </div>
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Name -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <td mat-cell *matCellDef="let hotel">
+          <div class="primary-text">{{ hotel.name }}</div>
+          <div class="secondary-text">#{{ hotel.id }}</div>
+        </td>
+      </ng-container>
+
+      <!-- City -->
+      <ng-container matColumnDef="city">
+        <th mat-header-cell *matHeaderCellDef>City</th>
+        <td mat-cell *matCellDef="let hotel">{{ hotel.city }}</td>
+      </ng-container>
+
+      <!-- Stars -->
+      <ng-container matColumnDef="stars">
+        <th mat-header-cell *matHeaderCellDef>Stars</th>
+        <td mat-cell *matCellDef="let hotel">
+          <span class="pill pill-stars">
+            <mat-icon class="pill-icon">star</mat-icon>
+            {{ hotel.stars }} ★
+          </span>
+        </td>
+      </ng-container>
+
+      <!-- Actions -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef class="actions-header">Actions</th>
+        <td mat-cell *matCellDef="let hotel" class="actions-cell">
+          <button
+            mat-icon-button
+            class="icon-button info"
+            (click)="viewDetails(hotel)"
+            matTooltip="Details"
+          >
+            <mat-icon>info</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            class="icon-button edit"
+            (click)="editHotel(hotel)"
+            matTooltip="Edit"
+          >
+            <mat-icon>edit_square</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            class="icon-button delete"
+            (click)="deleteHotel(hotel)"
+            matTooltip="Delete"
+          >
+            <mat-icon>delete_forever</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        class="data-row"
+      ></tr>
+    </table>
+  </div>
+
+  <ng-template #noData>
+    <div class="empty-state">
+      <mat-icon>hotel</mat-icon>
+      <p>No hotels yet. Click “Add Hotel” to create one.</p>
+    </div>
+  </ng-template>
+</mat-card>

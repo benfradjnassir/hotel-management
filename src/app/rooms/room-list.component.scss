@@ -1,0 +1,219 @@
+@use '../hotels/hotel-list.component' as *; // optional if you share styles
+// If you don't share, you can paste the same SCSS from hotel-list.component.scss here
+// and only adjust the pill colors below.
+
+:host {
+  display: block;
+  background: #f5f7fa;
+  padding: 30px;
+}
+
+/* Reuse same structure as hotels for page-card, page-header, etc. */
+.page-card {
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 16px;
+}
+
+.titles .title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.titles .subtitle {
+  margin: 4px 0 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.add-button {
+  border-radius: 50px;
+  padding: 0 20px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.add-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+/* Floating-row table */
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.data-table th {
+  color: #6b7280;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 16px 4px;
+}
+
+.data-table td {
+  border: none;
+  padding: 14px 16px;
+  vertical-align: middle;
+}
+
+.data-row {
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  border-radius: 12px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+.data-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  opacity: 0.98;
+}
+
+.data-row td:first-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.data-row td:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+/* Avatar */
+.avatar-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.avatar.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5e7eb;
+  color: #6b7280;
+}
+
+.primary-text {
+  font-weight: 600;
+  color: #111827;
+}
+
+.secondary-text {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+/* Pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.pill-price {
+  background: rgba(59, 130, 246, 0.12);
+  color: #1d4ed8;
+}
+
+.pill-available {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+
+.pill-unavailable {
+  background: rgba(248, 113, 113, 0.15);
+  color: #b91c1c;
+}
+
+/* Actions */
+.actions-header {
+  text-align: right;
+}
+
+.actions-cell {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.icon-button {
+  border-radius: 50%;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.icon-button.info {
+  color: #2563eb;
+}
+
+.icon-button.edit {
+  color: #10b981;
+}
+
+.icon-button.delete {
+  color: #ef4444;
+}
+
+.icon-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+  background-color: rgba(148, 163, 184, 0.12);
+}
+
+.empty-state {
+  margin-top: 24px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.empty-state mat-icon {
+  font-size: 40px;
+  margin-bottom: 8px;
+  color: #9ca3af;
+}
+
+@media (max-width: 768px) {
+  .page-card {
+    padding: 16px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actions-cell {
+    justify-content: flex-start;
+  }
+}

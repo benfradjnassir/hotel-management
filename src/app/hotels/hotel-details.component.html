@@ -1,0 +1,44 @@
+<ng-container *ngIf="hotel; else loading">
+  <mat-card>
+    <mat-card-title>{{ hotel.name }} ({{ hotel.stars }} ★)</mat-card-title>
+    <mat-card-subtitle>{{ hotel.city }}</mat-card-subtitle>
+    <mat-card-content>
+      <div class="hotel-details">
+        <img *ngIf="hotel.image" [src]="hotel.image" alt="Hotel image" class="details-image" />
+        <p>{{ hotel.description }}</p>
+      </div>
+
+      <div class="rooms-header">
+        <h3>Rooms</h3>
+        <button mat-raised-button color="primary" (click)="addRoom()">
+          <mat-icon>add</mat-icon>
+          Add Room
+        </button>
+      </div>
+
+      <div *ngIf="rooms.length; else noRooms">
+        <div class="room-item" *ngFor="let room of rooms">
+          <div class="room-info">
+            <strong>Room {{ room.number }}</strong>
+            <span>{{ room.type }} - {{ room.price | currency }}</span>
+            <span [class.available]="room.available" [class.unavailable]="!room.available">
+              {{ room.available ? 'Available' : 'Not available' }}
+            </span>
+          </div>
+          <img *ngIf="room.image" [src]="room.image" alt="Room image" class="room-image" />
+        </div>
+      </div>
+      <ng-template #noRooms>
+        <p>No rooms for this hotel yet.</p>
+      </ng-template>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-button (click)="back()">Back</button>
+      <button mat-raised-button color="accent" (click)="editHotel()">Edit Hotel</button>
+    </mat-card-actions>
+  </mat-card>
+</ng-container>
+
+<ng-template #loading>
+  <p>Loading...</p>
+</ng-template>

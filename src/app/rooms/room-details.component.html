@@ -1,0 +1,27 @@
+<ng-container *ngIf="room; else loading">
+  <mat-card>
+    <mat-card-title>Room {{ room.number }} ({{ room.type }})</mat-card-title>
+    <mat-card-subtitle>
+      {{ room.hotel?.name }} - {{ room.price | currency }}
+    </mat-card-subtitle>
+    <mat-card-content>
+      <div class="room-details">
+        <img *ngIf="room.image" [src]="room.image" alt="Room image" class="details-image" />
+        <p>
+          Availability:
+          <strong [class.available]="room.available" [class.unavailable]="!room.available">
+            {{ room.available ? 'Available' : 'Not available' }}
+          </strong>
+        </p>
+      </div>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-button (click)="back()">Back</button>
+      <button mat-raised-button color="accent" (click)="editRoom()">Edit Room</button>
+    </mat-card-actions>
+  </mat-card>
+</ng-container>
+
+<ng-template #loading>
+  <p>Loading...</p>
+</ng-template>

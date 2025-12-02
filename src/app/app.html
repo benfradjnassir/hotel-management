@@ -1,0 +1,12 @@
+<mat-toolbar color="primary" class="toolbar">
+  <span class="toolbar-title">Hotel Management</span>
+  <span class="spacer"></span>
+  <button mat-button routerLink="/hotels" routerLinkActive="active-link">Hotels</button>
+  <button mat-button routerLink="/rooms" routerLinkActive="active-link">Rooms</button>
+</mat-toolbar>
+
+<main class="app-main">
+  <div class="app-container">
+    <router-outlet></router-outlet>
+  </div>
+</main>
